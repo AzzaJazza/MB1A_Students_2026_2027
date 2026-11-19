@@ -1,0 +1,49 @@
+---
+title: "Visualisation_exercise"
+author: "Aryan Jaiswal"
+---
+
+```{r}
+library(tidyverse)
+library(gt)
+library(janitor)
+library(lubridate)
+
+```
+
+```{r}
+data <- read_csv("data/Movebank_data copy.csv") |> clean_names() |>
+  mutate("date" = as_date(timestamp))
+
+
+
+selected_data <- data |> select(date,individual_local_identifier,location_long,location_lat) |>
+  distinct()
+
+
+grouped_data <- selected_data |> group_by(date,individual_local_identifier)
+gt(grouped_data)
+
+
+sumarised_data <- grouped_data |> summarise(med_long = median(location_long, na.rm = TRUE),
+                                            med_lat = median(location_lat,na.rm = TRUE))
+
+gt(sumarised_data)
+maxlong <- sumarised_data |> pull(med_long) |> max()
+minlong <- sumarised_data |> pull(med_long) |> min()
+maxlat <- sumarised_data |> pull(med_lat) |> max()
+minlat <- sumarised_data |> pull(med_lat) |> min()
+
+
+ggplot(sumarised_data, aes( x = med_long,
+                            y = med_lat,
+                            colour = individual_local_identifier)) +
+         geom_point() +
+         annotation_borders() +
+         coord_quickmap(xlim = c(-130,-100 ),
+                        ylim = c(25,45))
+```
+
+
+
+
