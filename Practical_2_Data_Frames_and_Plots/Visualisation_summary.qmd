@@ -29,10 +29,12 @@ sumarised_data <- grouped_data |> summarise(med_long = median(location_long, na.
                                             med_lat = median(location_lat,na.rm = TRUE))
 
 gt(sumarised_data)
-maxlong <- sumarised_data |> pull(med_long) |> max()
-minlong <- sumarised_data |> pull(med_long) |> min()
-maxlat <- sumarised_data |> pull(med_lat) |> max()
-minlat <- sumarised_data |> pull(med_lat) |> min()
+maxlong <- sumarised_data |> 
+  pull(med_long) |> 
+  max(na.rm = TRUE)
+minlong <- sumarised_data |> pull(med_long) |> min(na.rm = TRUE)
+maxlat <- sumarised_data |> pull(med_lat) |> max(na.rm = TRUE)
+minlat <- sumarised_data |> pull(med_lat) |> min(na.rm = TRUE)
 
 
 ggplot(sumarised_data, aes( x = med_long,
@@ -40,8 +42,11 @@ ggplot(sumarised_data, aes( x = med_long,
                             colour = individual_local_identifier)) +
          geom_point() +
          annotation_borders() +
-         coord_quickmap(xlim = c(-130,-100 ),
-                        ylim = c(25,45))
+         coord_quickmap(xlim = c(minlong-2,maxlong+2 ),
+                        ylim = c(minlat-2,maxlat+2)) +
+          ggtitle("Whales")+
+          xlab("Long")+
+          ylab("Lat")
 ```
 
 
