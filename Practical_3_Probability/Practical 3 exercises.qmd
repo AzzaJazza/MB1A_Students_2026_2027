@@ -1,0 +1,29 @@
+---
+title: "Practical 3 exercises"
+author: "Aryan Jaiswal"
+---
+
+```{r}
+set.seed(42)
+
+```
+
+
+```{r}
+for (i in seq(20)) {
+  j = i^3
+  print(j)
+}
+
+for (i in seq(5)) {
+  print(paste(sample(letters, 5, replace = TRUE), collapse=""))
+}
+```
+
+
+```{r}
+
+```
+
+
+
