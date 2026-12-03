@@ -1,0 +1,83 @@
+---
+title: "Squirrels"
+author: "Aryan Jaiswal"
+---
+
+```{r}
+library(tidyverse)
+library(gt)
+library(cowsay)
+set.seed(42)
+```
+
+```{r}
+
+outcome <- c("Success", "Failure")
+probs <- c(0.3,0.7)
+
+samples <- sample(outcome,size = 150, replace = TRUE, prob = probs)
+
+n_successes <- sum(samples == "Success")
+
+
+say(n_successes, by = "squirrel")
+```
+```{r}
+combined_successes <- c()
+for (i in seq_len(1000)) {
+  is_success <- sample(c("SUCCESS", "FAILURE"),
+    size = 150,
+    replace = TRUE,
+    prob = c(0.3, 0.7)
+  )
+  n_successes <- sum(is_success == "SUCCESS")
+  combined_successes <- c(combined_successes, n_successes)
+}
+
+Table <- tibble(Number = combined_successes)
+gt(head(Table))
+
+ggplot(
+  Table,
+  aes(
+    x = Number
+  )
+) +
+  geom_bar() +
+  xlab("Number of successes")+
+  ylab("Number of squirrels")+
+  ggtitle("Number of successes per squirrel")
+
+
+  
+```
+```{r}
+
+probs = c()
+for (i in seq(0,150)) {
+  prob = dbinom(i,150,0.3)
+  probs = c(probs,prob)
+  
+  
+}
+Distribution_table <- tibble( Number = seq(0,150),Probability = probs)
+gt(Distribution_table)
+
+ggplot(
+  Distribution_table,
+  aes(
+    x = Number,
+    y = Probability
+  )
+) +
+  geom_col() +
+  xlab("Probability")
+
+```
+
+```{r}
+
+
+
+```
+

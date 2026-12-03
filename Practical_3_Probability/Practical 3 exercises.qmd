@@ -44,3 +44,31 @@ gt(breakfast)
 
 
 
+```{r}
+
+sim <- rbinom(1000,200,0.6)
+num <- sum(sim>=125)
+print(num/1000)
+
+p <- 1-pbinom(124,200,0.6)
+print(p)
+```
+
+
+
+```{r}
+ps <- c()
+table <- tibble()
+for (i in seq(0,500)) {
+  p = pbinom(124,i,0.6)
+  p <- 1-p
+  row <- tibble(Size = i,Probability =p)
+  table <- table |> bind_rows(row)
+  
+}
+gt(table)
+filteredTable <- table |> filter(Probability>0.95)
+gt(filteredTable)
+```
+
+
