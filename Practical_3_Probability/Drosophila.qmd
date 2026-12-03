@@ -1,0 +1,36 @@
+---
+title: "Drosophila"
+author: "Aryan Jaiswal"
+---
+
+```{r}
+library(tidyverse)
+library(gt)
+set.seed(42)
+```
+
+```{r}
+
+counts <- read_csv("data/drosophila_counts.csv")
+gt(counts)
+summary <- counts |> summarise(max = max(Novel_Mutation_Count),
+                               min = min(Novel_Mutation_Count),
+                               sum = sum(Novel_Mutation_Count),
+                               mean = mean(Novel_Mutation_Count),
+                               var = var(Novel_Mutation_Count))
+gt(summary)
+
+ggplot(
+  counts,
+  aes(
+    x = Novel_Mutation_Count
+  )
+) +
+  geom_bar() +
+  xlab("Mutation Count") +
+  ylab("Number of populations")
+
+maxK <- summary |> pull(max)
+mean <- summary |> pull(mean)
+```
+
