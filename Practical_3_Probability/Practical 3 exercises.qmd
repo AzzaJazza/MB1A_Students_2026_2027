@@ -5,7 +5,8 @@ author: "Aryan Jaiswal"
 
 ```{r}
 set.seed(42)
-
+library(tidyverse)
+library(gt)
 ```
 
 
@@ -22,6 +23,22 @@ for (i in seq(5)) {
 
 
 ```{r}
+breakfast_items <- c("eggs", "bacon", "sausages", "toast")
+breakfast <- tibble()
+
+
+
+for(i in seq_len(10)){
+  item <- sample(breakfast_items,size = 1)
+  no <- sample(1:5)
+  row <- tibble(
+    Item = item,
+    number = no
+  )
+  breakfast <-breakfast |> bind_rows(row)
+  
+}
+gt(breakfast)
 
 ```
 
